@@ -1,11 +1,11 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
-import { isSupabaseConfigured } from "@/lib/config";
+import { isSupabaseConfigured, supabasePublishableKey, supabaseUrl } from "@/lib/config";
 
 /** Anonymous, cookie-less client for public reads (RLS allows only published content). */
 export function createPublicClient() {
   if (!isSupabaseConfigured) return null;
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  return createClient(supabaseUrl!, supabasePublishableKey!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

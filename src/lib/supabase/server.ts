@@ -1,7 +1,7 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
-import { isSupabaseConfigured } from "@/lib/config";
+import { isSupabaseConfigured, supabasePublishableKey, supabaseUrl } from "@/lib/config";
 
 /**
  * Server client bound to the signed-in user's session (anon key + user JWT).
@@ -11,8 +11,8 @@ export async function createClient() {
   if (!isSupabaseConfigured) throw new Error("Supabase is not configured");
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl!,
+    supabasePublishableKey!,
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
