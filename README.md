@@ -41,7 +41,7 @@ Requires Node.js 20.9+.
 1. Create a project at <https://supabase.com> (choose an EU/UK region, e.g. London, for UK GDPR convenience).
 2. **SQL Editor → New query** → paste and run `supabase/migrations/0001_initial_schema.sql`.
    Or with the CLI: `supabase link --project-ref <ref>` then `supabase db push`.
-3. **Project Settings → API Keys**: copy the Project URL and **publishable** key (`sb_publishable_…`), and create a **secret** key (`sb_secret_…`) for `SUPABASE_SERVICE_ROLE_KEY`. Legacy `anon` / `service_role` keys also work.
+3. **Project Settings → API Keys**: copy the Project URL and **publishable** key (`sb_publishable_…`), and create a **secret** key (`sb_secret_…`) for `SUPABASE_SECRET_KEY`. Legacy `anon` / `service_role` keys also work.
 4. **Authentication → URL Configuration**
    - Site URL: `https://your-domain`
    - Redirect URLs: `https://your-domain/auth/callback` (and `http://localhost:3000/auth/callback` for development)
@@ -110,7 +110,7 @@ See `.env.example`. Summary:
 | `NEXT_PUBLIC_CONTACT_EMAIL`, `_PHONE`, `NEXT_PUBLIC_BUSINESS_ADDRESS` | yes | Shown only if set |
 | `NEXT_PUBLIC_LEGAL_ENTITY_NAME`, `_COMPANY_NUMBER`, `_ICO_REGISTRATION`, `_VAT_NUMBER` | yes | Footer and legal pages |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or legacy `_ANON_KEY`) | yes (safe: RLS-protected) | Supabase client |
-| `SUPABASE_SERVICE_ROLE_KEY` | **no — server only** | Form inserts, webhook, Stripe customer linking |
+| `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`) | **no — server only** | Form inserts, webhook, Stripe customer linking |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | **no — server only** | Payments |
 | `STRIPE_PRICE_HOSTING_BASIC/BUSINESS/PREMIUM` | no | Subscription prices |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | yes | Optional analytics, loaded only after consent |
